@@ -1,0 +1,132 @@
+site_name: Universal Docling
+site_description: Provider-agnostic, cloud-agnostic Python document extraction SDK powered by IBM Docling with intelligent fallbacks, OCR, configurable AI vision endpoints, and Markdown output.
+site_url: https://dronanaik.github.io/universal-docling/
+repo_url: https://github.com/Dronanaik/universal-docling
+repo_name: Dronanaik/universal-docling
+edit_uri: edit/main/docs/
+copyright: "Any Format, Any Cloud, Any Vision Model — One Clean Markdown Output."
+docs_dir: docs
+
+theme:
+  name: material
+  custom_dir: overrides
+  font:
+    text: Roboto
+    code: Roboto Mono
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/file-document-multiple-outline
+  palette:
+    - scheme: default
+      primary: custom
+      accent: light blue
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: light blue
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - content.action.edit
+    - content.action.view
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+    - content.tooltips
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.tracking
+    - navigation.path
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+
+extra_css:
+  - stylesheets/custom.css
+  - stylesheets/homepage.css
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/Dronanaik/universal-docling
+      name: GitHub Repository
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/drona-l/
+      name: LinkedIn
+    - icon: fontawesome/brands/x-twitter
+      link: https://x.com/drona_l
+      name: X.com
+    - icon: fontawesome/brands/instagram
+      link: https://www.instagram.com/drona1133/
+      name: Instagram
+
+plugins:
+  - search
+  - tags
+
+nav:
+  - Overview: index.md
+  - Getting Started:
+      - Quickstart & Installation: INSTALLATION.md
+      - User Guide & Walkthrough: USER_GUIDE.md
+  - Architecture & Core Engine:
+      - System Architecture: ARCHITECTURE.md
+      - Extraction, Validation & Fallbacks: EXTRACTION_AND_FALLBACK.md
+      - AI Vision & OCR Providers: AI_PROVIDERS.md
+      - Cloud & Local Storage Adapters: STORAGE_PROVIDERS.md
+  - Reference & Operations:
+      - Python SDK & API Reference: API.md
+      - Troubleshooting: TROUBLESHOOTING.md
+      - Release Notes (v0.1.0): RELEASE_NOTES.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format

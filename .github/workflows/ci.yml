@@ -1,0 +1,53 @@
+name: CI — Lint, Type Check, Test & Build
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+  pull_request:
+    branches:
+      - main
+      - develop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Run Ruff lint checks
+        run: uv run ruff check src tests examples
+
+      - name: Run Mypy type checks
+        run: uv run mypy src
+
+      - name: Run Pytest suite with coverage
+        run: uv run pytest --cov=universal_docling --cov-report=term-missing -v
+
+      - name: Build sdist and wheel
+        run: uv build
