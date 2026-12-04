@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.png" alt="Universal Docling Logo" width="120" />
+
 # ✦ Universal Docling ✦
 
 ### *Any Format, Any Cloud, Any Vision Model — One Clean Markdown Output.*

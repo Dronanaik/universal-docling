@@ -35,6 +35,9 @@
   <div class="md-footer-meta md-typeset">
     <div class="md-footer-meta__inner md-grid">
       <div class="adk-footer-brand">
+        <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="adk-footer-logo" aria-label="{{ config.site_name }}">
+          <img src="{{ config.theme.logo | url }}" alt="{{ config.site_name }} Logo">
+        </a>
         <div class="md-copyright">
           <div class="adk-footer-site-title">{{ config.site_name }}</div>
           {% if config.copyright %}
